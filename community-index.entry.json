@@ -4,7 +4,7 @@
   "description": "名片点赞、戳一戳回图、群主头衔与刷屏管理。社区插件开发示范。",
   "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Interact.git",
   "ref": "main",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "author": "TogetsuDo",
   "homepage": "https://github.com/TogetsuDo/Pallas-Plugin-Interact",
   "icon": "https://raw.githubusercontent.com/TogetsuDo/Pallas-Plugin-Interact/main/assets/icon.png",

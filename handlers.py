@@ -157,7 +157,6 @@ async def handle_poke_reply(bot: Bot, event: PokeNotifyEvent) -> None:
 
     image_files = poke_image_candidates()
     if not image_files:
-        await bot.send(event, "没有找到图片文件")
         logger.warning("poke image dir empty for group_id={}", group_id)
         return
 
@@ -185,7 +184,7 @@ async def handle_poke_reply(bot: Bot, event: PokeNotifyEvent) -> None:
         )
     except Exception as e:
         logger.debug("poke image bytes failed: {}", e)
-        await bot.send(event, "图片发送失败")
+        await bot.send(event, "图没发出去，稍后再戳试试。")
 
 
 async def handle_set_special_title(ctx: PluginHandlerContext) -> None:
@@ -222,7 +221,7 @@ async def handle_set_special_title(ctx: PluginHandlerContext) -> None:
 
     special_title = "".join(title_parts).strip()
     if not special_title:
-        await ctx.finish("请输入头衔内容，格式：/群头衔@某人 头衔 或 /群头衔 头衔")
+        await ctx.finish("请写上头衔，例如：/群头衔 冲锋队长；设置他人时请 @对方。")
 
     try:
         bot_member_info = await ctx.bot.call_api(
@@ -231,9 +230,17 @@ async def handle_set_special_title(ctx: PluginHandlerContext) -> None:
             user_id=int(ctx.bot.self_id),
             no_cache=True,
         )
-        if bot_member_info.get("role") != "owner":
-            return
+    except ActionFailed as e:
+        logger.error("设置群头衔失败: {}", e)
+        await ctx.finish("头衔没设置成功，请确认牛牛是本群群主后再试。")
+    except Exception as e:  # noqa: BLE001
+        logger.error("处理设置群头衔消息时发生错误: {}", e)
+        await ctx.finish("设置头衔失败，请稍后再试。")
 
+    if bot_member_info.get("role") != "owner":
+        await ctx.finish("这个群的牛牛不是群主，设置不了头衔。")
+
+    try:
         await ctx.bot.call_api(
             "set_group_special_title",
             group_id=event.group_id,
@@ -242,10 +249,10 @@ async def handle_set_special_title(ctx: PluginHandlerContext) -> None:
         )
     except ActionFailed as e:
         logger.error("设置群头衔失败: {}", e)
-        await ctx.finish("设置群头衔失败，请确认牛牛权限是否足够")
-    except Exception as e:
+        await ctx.finish("头衔没设置成功，请确认牛牛是本群群主后再试。")
+    except Exception as e:  # noqa: BLE001
         logger.error("处理设置群头衔消息时发生错误: {}", e)
-        await ctx.finish("设置群头衔时发生异常，请稍后重试")
+        await ctx.finish("设置头衔失败，请稍后再试。")
     else:
         logger.info(
             format_plugin_event(

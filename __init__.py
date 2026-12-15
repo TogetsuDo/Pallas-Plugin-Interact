@@ -29,14 +29,14 @@ __plugin_meta__ = PluginMetadata(
     usage=join_usage(
         usage_line("牛牛赞我 / 赞我 / 牛牛点赞", "给发送者名片点赞"),
         usage_line("/群头衔@成员 头衔", "群主牛牛设置专属头衔"),
-        usage_line("刷屏管理（需在配置中开启）", "随机禁言刷屏成员"),
+        usage_line("刷屏管理", "管理员开启后，随机禁言刷屏成员"),
     ),
     type="application",
     homepage=PLUGIN_HOMEPAGE,
     supported_adapters={"~onebot.v11"},
     extra={
         "help_tag": "chat",
-        "version": "0.1.9",
+        "version": "0.1.10",
         "menu_template": PLUGIN_MENU_TEMPLATE,
         "command_permissions": command_perm_list(
             command_perm_row(f"{PLUGIN_ID}.praise", "牛牛赞我", "everyone"),
@@ -60,7 +60,7 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_condition": "牛牛赞我、赞我、牛牛点赞",
                 "command_permission": f"{PLUGIN_ID}.praise",
                 "brief_des": "调用 QQ 名片点赞",
-                "detail_des": "需牛牛与发送者为好友；次数可在插件配置中调整。",
+                "detail_des": "需先和牛牛成为好友。",
             },
             {
                 "func": "设置群头衔",
@@ -69,7 +69,7 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_condition": "/群头衔@某人 头衔 或 /群头衔 头衔",
                 "command_permission": f"{PLUGIN_ID}.set_title",
                 "brief_des": "设置专属头衔",
-                "detail_des": "仅当牛牛为该群群主时生效；发送者须为群管或群主。",
+                "detail_des": "发送者须为群管或群主，且需要本群群主的牛牛账号来处理。",
             },
             {
                 "func": "戳一戳回图",
@@ -77,7 +77,7 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_scene": SCENE_AUTO,
                 "trigger_condition": "群内戳牛牛",
                 "brief_des": "随机回复图片",
-                "detail_des": "需在插件配置中启用并填写群号；图片放 `data/interact/poke_images/`。",
+                "detail_des": "管理员开启并对本群生效后，戳牛牛会随机回一张图。",
             },
             {
                 "func": "刷屏管理",
@@ -85,7 +85,7 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_scene": SCENE_GROUP,
                 "trigger_condition": "群成员短时间连续发送多条消息",
                 "brief_des": "随机禁言刷屏成员",
-                "detail_des": "需在插件配置中开启；仅当牛牛为群管理员或群主且目标为普通成员时生效。",
+                "detail_des": "管理员开启后，短时间连续刷屏的普通成员会被随机禁言；群管和群主不受影响。",
             },
         ],
         "knowledge_sources": [
@@ -97,7 +97,7 @@ __plugin_meta__ = PluginMetadata(
                     {
                         "title": "名片点赞",
                         "content": (
-                            "发送「牛牛赞我」「赞我」或「牛牛点赞」可为发送者 QQ 名片点赞；须牛牛与发送者为好友。"
+                            "发送「牛牛赞我」「赞我」或「牛牛点赞」可为发送者 QQ 名片点赞；需先和牛牛成为好友。"
                         ),
                         "keywords": "赞我,点赞,名片,牛牛赞我",
                     },
@@ -105,23 +105,19 @@ __plugin_meta__ = PluginMetadata(
                         "title": "设置群头衔",
                         "content": (
                             "群内发送「/群头衔@某人 头衔」或「/群头衔 头衔」设置专属头衔；"
-                            "仅当牛牛为该群群主且发送者为群管或群主时生效。"
+                            "发送者须为群管或群主，且需要本群群主的牛牛账号来处理。"
                         ),
                         "keywords": "群头衔,头衔,专属,设置",
                     },
                     {
                         "title": "戳一戳回图",
-                        "content": (
-                            "在群内戳牛牛可能随机回复图片；"
-                            "需在插件配置中启用并填写群号，图片目录为 data/interact/poke_images/。"
-                        ),
+                        "content": "在管理员开启的群里，戳牛牛会随机回复一张图。",
                         "keywords": "戳一戳,回图,戳牛牛,图片",
                     },
                     {
                         "title": "刷屏管理",
                         "content": (
-                            "在插件配置中开启刷屏管理后，同一成员在时间窗内连续发送达到阈值的消息时，"
-                            "如果牛牛是群管理员或群主，会对普通成员随机禁言；禁言时长取配置的上下限之间的随机值。"
+                            "管理员开启后，短时间连续刷屏的普通成员会被随机禁言；群管和群主不受影响。"
                         ),
                         "keywords": "刷屏,禁言,群管理,随机禁言",
                     },
